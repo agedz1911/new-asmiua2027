@@ -96,6 +96,85 @@
         </div>
     </section>
 
+    <section id="accommodation" class="py-16 sm:py-24 px-3 border-t border-primary/50 bg-base-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1
+                class="my-5 border-l-4 border-primary pl-4 text-xl font-extrabold leading-tight tracking-tight text-secondary sm:text-3xl lg:text-4xl">
+                Accommodation
+            </h1>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                @foreach ($accommodations as $item)
+                <article style="animation-delay: {{ min($loop->index * 80, 400) }}ms"
+                    class="card group overflow-hidden rounded-3xl border border-slate-100 bg-base-100 shadow-lg transition-all duration-300 hover:shadow-2xl opacity-0 animate-fade-up">
+                    <figure class="relative h-64 overflow-hidden bg-asps-mint sm:h-80">
+                        <img src="{{ 'storage/' . $item->image }}"
+                            onerror="this.src='https://placehold.co/900x520/5B2361/FFFFFF?text={{ $item->hotel_name }}'"
+                            alt="{{ $item->hotel_name }}"
+                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent"></div>
+                        @if ($item->tag !== null)  
+                        <div class="absolute top-4 right-4 flex flex-wrap gap-2">
+                            <span
+                            class="badge badge-neutral border-none font-bold text-xs px-3 py-2.5 shadow">
+                            {{ $item->tag }}
+                        </span>
+                        </div>
+                        @endif
+                        <div class="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-transparent"></div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/90">
+                            <span class="font-medium"><i class="fa-solid fa-camera mr-1.5 text-warning"></i>{{
+                                $item->hotel_name }}</span>
+                                <span class="badge badge-sm bg-white/20 text-white border-none backdrop-blur-sm">
+                                    <div class="flex justify-center">
+                                    @for ($i = 1; $i <= 5; $i++) @if ($i <=$item->hotel_star)
+                                        <i class="fa-solid fa-star text-warning"></i>
+                                        @else
+                                        <i class="fa-solid fa-star"></i>
+                                        @endif
+                                    @endfor
+                                    </div>
+                                </span>
+                        </div>
+                    </figure>
+                    <div class="card-body p-6 sm:p-8">
+                        <h3 class="mt-1 font-display text-2xl font-extrabold text-asps-dark">{{ $item->hotel_name }}
+                        </h3>
+                        <div class="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
+                             <p class="text-sm"> Estimated Cost/Night</p>
+                            <div class="text-sm mb-6 flex justify-center gap-3">
+                                @if ($item->idr_price !== null && $item->idr_price !== 0)
+                                <p class="font-semibold mb-0"><span class="fw-normal">IDR</span>
+                                    {{number_format($item->idr_price, 0, ',', '.')}}
+                                </p>
+                                @else
+                                <p class="text-xs italic">
+                                    to be announced
+                                </p>
+                                @endif
+                                @if ($item->usd_price !== null && $item->usd_price !== 0)
+                                <p class="font-semibold"><span class="fw-normal">USD</span>
+                                    {{$item->usd_price}}
+                                </p>
+                                @endif
+                            </div>
+                            <a href="{{$item->url ? $item->url : 'javascript:void(0)'}}"
+                            class="btn w-full btn-outline btn-neutral">Book Now <i class="fa-solid fa-arrow-right mx-1"></i></a>
+                        </div>
+
+                        <div class="mt-2 flex flex-wrap items-end gap-2 border-t border-primary pt-4">
+                            <a href="{{$item->direction ? $item->direction : 'javascript:void(0)'}}"
+                            class="btn border-none btn-primary "><i
+                                class="fa-solid fa-location-dot mx-1"></i>Direction</a>
+                            <span class="text-xs text-gray-600">{{$item->distance}}</span>
+                        </div>
+
+                    </div>
+                </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <section class="py-16 sm:py-24 px-3 border-t border-accent/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1

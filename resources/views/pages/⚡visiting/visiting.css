@@ -1,0 +1,39 @@
+@media (prefers-reduced-motion: reduce) {
+    .visiting-page .animate-fade-up {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.group-rule {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.group-rule:first-of-type {
+    margin-top: 0;
+}
+
+.group-rule span {
+    /* font-family: var(--display); */
+    font-weight: 700;
+    font-size: clamp(15px, 2.2vw, 18px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fbc926;
+    white-space: nowrap;
+}
+
+.group-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #fbc926, transparent);
+    transition: background 0.35s ease;
+}
+
+.group-rule:hover::after {
+    background: linear-gradient(to right, #fbc926, #fffbcc 65%, transparent);
+}

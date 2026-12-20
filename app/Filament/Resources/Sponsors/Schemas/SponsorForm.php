@@ -21,6 +21,7 @@ class SponsorForm
                 TextInput::make('website')
                     ->url(),
                 Select::make('category_id')
+                    ->label('Category')
                     ->native(false)
                     ->options(\App\Models\CategorySponsor::pluck('name', 'id')),
                 TextInput::make('no_urut')

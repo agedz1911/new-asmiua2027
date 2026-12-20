@@ -20,7 +20,9 @@ class ScheduleSessionResource extends Resource
     protected static ?string $model = ScheduleSession::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::PresentationChartLine;
-    protected static ?string $navigationLabel = 'Program Schedules';
+
+    protected static ?string $navigationLabel = 'Program at Glance';
+
     protected static string|UnitEnum|null $navigationGroup = 'Pages';
     // protected static ?int $navigationSort = 1;
 
@@ -37,7 +39,7 @@ class ScheduleSessionResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            RelationManagers\SchedulesRelationManager::class,
         ];
     }
 
