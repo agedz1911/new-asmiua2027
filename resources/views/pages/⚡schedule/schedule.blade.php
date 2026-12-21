@@ -1,17 +1,17 @@
 <div>
     <livewire:breadcrumbs title="Program Details" category="Scientific Program" />
 
-    <section class="py-16 sm:py-24 bg-base-200 md:-mt-20">
+    <section class="py-16 sm:py-24 bg-base-300 md:-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <a href="{{ route('at-glance') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-neutral hover:text-primary transition-colors mb-6">
+            <a href="{{ route('at-glance') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary transition-colors mb-6">
                 <i class="fa fa-arrow-left" aria-hidden="true"></i>
                 Back to Program at Glance
             </a>
 
-            <div class="group/card relative card bg-base-100 border border-primary/30 shadow-sm rounded-2xl mb-5 overflow-hidden hover:border-primary hover:shadow-md hover:shadow-primary motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200">
-                <div class="h-1.5 bg-linear-to-r from-secondary via-primary to-warning"></div>
+            <div class="group/card relative card bg-base-100 border border-primary/30 shadow-sm rounded-2xl mb-5 overflow-hidden hover:border-primary hover:shadow-md hover:shadow-primary/40 motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200">
+                <div class="h-1.5 bg-linear-to-r from-primary via-secondary to-primary"></div>
                 <div class="card-body p-6 sm:p-8">
-                    <span class="badge badge-warning badge-outline uppercase font-semibold">{{ $session->categorySession?->name ?: 'Session' }}</span>
+                    <span class="badge badge-primary badge-outline uppercase font-semibold">{{ $session->categorySession?->name ?: 'Session' }}</span>
                     <h1 class="text-2xl sm:text-3xl font-bold text-neutral mt-3">{{ $session->title }}</h1>
                     <div class="flex flex-wrap gap-3 mt-5 text-sm text-neutral">
                         <div class="inline-flex items-center gap-2 rounded-xl bg-base-200 px-4 py-2">
@@ -28,11 +28,11 @@
                         </div>
                     </div>
                 </div>
-                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-teal-600 motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-primary motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
             </div>
 
             @foreach (['Moderator / Course Director' => $session->faculties, 'Faculty' => $panelists] as $heading => $faculties)
-            <section class="group/card relative card bg-base-100 border border-primary/30 shadow-sm rounded-2xl mb-5 hover:border-primary hover:shadow-md hover:shadow-primary motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200">
+            <section class="group/card relative card bg-base-100 border border-primary/30 shadow-sm rounded-2xl mb-5 hover:border-primary hover:shadow-md hover:shadow-primary/50 motion-safe:hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200">
                 <div class="card-body p-6 sm:p-8">
                     <h2 class="text-lg sm:text-xl font-bold text-neutral border-l-4 border-primary pl-3">{{ $heading }}</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
@@ -65,14 +65,14 @@
                                 @endif
                             </div>
                             @endif
-                            <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/faculty:scale-x-100 origin-left bg-linear-to-r from-primary to-teal-600 motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
+                            <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/faculty:scale-x-100 origin-left bg-linear-to-r from-primary to-primary motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
                         </article>
                         @empty
                         <p class="text-sm text-neutral">No faculty available.</p>
                         @endforelse
                     </div>
                 </div>
-                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-teal-600 motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-pr motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
             </section>
             @endforeach
 
@@ -101,7 +101,7 @@
                     <p class="text-sm text-neutral mt-5">No session details available.</p>
                     @endif
                 </div>
-                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-teal-600 motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute bottom-0 left-4 right-4 h-0.5 scale-x-0 group-hover/card:scale-x-100 origin-left bg-linear-to-r from-primary to-pr motion-safe:transition-transform motion-safe:duration-300 rounded-full" aria-hidden="true"></span>
             </section>
         </div>
     </section>

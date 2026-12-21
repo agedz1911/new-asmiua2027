@@ -61,7 +61,7 @@
                     </article>
                     @empty
                     <p class="text-gray-500 text-sm sm:col-span-2 sm:text-base">
-                        Belum ada item visiting untuk kategori ini.
+                        No visiting items available for this category.
                     </p>
                     @endforelse
                 </div>

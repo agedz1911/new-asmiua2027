@@ -5,7 +5,7 @@
       <div class="max-w-7xl flex flex-col items-center justify-between sm:flex-row">
         <div class="w-full sm:w-1/2 order-2 sm:order-1">
           <div class="mb-5 flex items-center">
-            <img src="{{asset('assets/images/logo_all.png')}}" alt="Logo" class="w-full">
+            <img src="{{asset($setting->site_logo ?? '')}}" alt="{{ $setting->site_name ?? '' }}" class="w-full text-primary">
           </div>
           <h1 class="text-center md:text-start">
             <span
@@ -22,9 +22,9 @@
               Asia Pacific Society for Sexual Medicine (APSSM)
             </span>
           </h1>
-          <!-- <p class="my-5 text-secondary">
-            "Theme Congress"
-          </p> -->
+          <p class="my-5 text-secondary">
+            "{{ $detail?->event_theme }}"
+          </p>
           <div class="card shadow-lg shadow-accent/10 ">
             <div class="card-body text-secondary">
               <div class="inline-flex flex-wrap items-center mb-2 gap-3">
@@ -32,10 +32,10 @@
                   <i class="fa fa-calendar-o text-3xl"></i>
                   <div class="flex-1 min-w-0 ms-4">
                     <p class="text-sm font-medium  truncate">
-                      Thursday to Sunday
+                      {{ $detail?->event_date_description }}
                     </p>
                     <p class="text-sm truncate">
-                      22 - 25 September, 2027
+                      {{ $detail?->event_date }}
                     </p>
                   </div>
                 </div>
@@ -43,10 +43,10 @@
                   <i class="fa fa-map-marker text-3xl"></i>
                   <div class="flex-1 min-w-0 ms-4">
                     <p class="text-sm font-medium  truncate">
-                      Bali Nusa Dua Convention Center
+                      {{ $detail?->event_location }}
                     </p>
                     <p class="text-sm truncate">
-                      Bali, Indonesia
+                      {{ $detail?->event_location_description }}
                     </p>
                   </div>
                 </div>
@@ -124,10 +124,11 @@
               Bali Awaits
             </h2>
             <p class="text-secondary pt-1 text-xs sm:text-sm">
-              22 - 25 September 2027 | Bali Nusa Dua Convention Center (BNDCC), Bali, Indonesia
+              {{$detail?->event_date}} | {{$detail?->event_location}} {{$detail?->event_location_description}}
             </p>
           </div>
-          <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 pt-2">
+          @if ($detail?->date_countdown)
+          <div id="countdown-grid" data-countdown-date="{{ $detail->date_countdown->toIso8601String() }}" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 pt-2">
             <div
               class="group relative rounded-2xl bg-base-100 hover:bg-accent border border-accent hover:border-primary p-4 sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10">
               <div
@@ -192,6 +193,10 @@
               <div class="mt-3 h-1 w-10 mx-auto rounded-full bg-primary/50 animate-soft-pulse"></div>
             </div>
           </div>
+          <p id="countdown-finished" class="hidden">The event has started.</p>
+          @else
+          <p>Countdown date is not available.</p>
+          @endif
 
           <div class="py-6">
             <button class="btn btn-accent btn-outline rounded-xl uppercase px-4"><i class="fa-solid fa-edit mr-2"></i>

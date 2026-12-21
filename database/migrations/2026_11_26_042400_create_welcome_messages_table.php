@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('title3')->nullable();
             $table->string('image3')->nullable();
             $table->text('description')->nullable();
+            $table->text('remark')->nullable();
             $table->integer('is_active')->nullable();
             $table->integer('no_urut')->nullable();
             $table->timestamps();

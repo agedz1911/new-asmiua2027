@@ -28,7 +28,7 @@ class WebDetailsRelationManager extends RelationManager
     {
         return $schema
             ->components([
-                TextInput::make('event_title')
+                MarkdownEditor::make('event_title')
                     ->label('Event Title')
                     ->required(),
                 TextInput::make('event_theme')
@@ -70,12 +70,10 @@ class WebDetailsRelationManager extends RelationManager
                     ->required(),
                 MarkdownEditor::make('event_instagram')
                     ->columnSpanFull()
-                    ->label('Event Instagram')
-                    ->required(),
+                    ->label('Event Instagram'),
                 MarkdownEditor::make('event_mobile')
                     ->columnSpanFull()
-                    ->label('Event Mobile')
-                    ->required(),
+                    ->label('Event Mobile'),
                 DateTimePicker::make('date_countdown')
                     ->native(false)
                     ->label('Date Countdown')

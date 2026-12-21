@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class WebDetail extends Model
 {
-    use \Illuminate\Database\Eloquent\Factories\HasFactory;
+    use HasFactory;
 
     protected $fillable = [
         'web_setting_id',
@@ -27,6 +28,13 @@ class WebDetail extends Model
         'instagram_icon',
         'mobile_icon',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_countdown' => 'datetime',
+        ];
+    }
 
     public function webSetting()
     {

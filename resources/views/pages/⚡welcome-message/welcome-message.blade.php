@@ -44,8 +44,7 @@
                         <div
                             class="mt-4 card-footer border-t border-accent/30 flex flex-wrap gap-x-10 gap-y-4 justify-center md:justify-start">
                             @foreach ($people as $person)
-                            <div class="flex flex-col gap-1 mt-5">
-                                <p class="text-xs text-secondary">Regards,</p>
+                            <div class="flex flex-col gap-1 mt-5">  
                                 <h3 class="font-bold text-lg text-primary mt-2">{{ $person['name'] }}</h3>
                                 <p class="text-xs text-secondary mt-1">{{ $person['title'] }}</p>
                             </div>

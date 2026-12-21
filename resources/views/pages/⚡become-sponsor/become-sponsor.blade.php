@@ -1,7 +1,7 @@
 <div>
     <livewire:breadcrumbs title="Become a Sponsor" category="Sponsors" />
 
-    <section class="py-16 sm:py-24 bg-base-200 md:-mt-20 px-3">
+    <section class="py-16 sm:py-24 bg-base-300 md:-mt-20 px-3">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="w-full mb-6 gap-2 ">
                 @if ($becomeSponsors->isEmpty())
@@ -19,7 +19,7 @@
                     </div>
                 </div>
                 @endforeach
-                <div class="mt-12 border-t border-primary/50 flex flex-wrap justify-around items-center py-4 gap-3">
+                <div class="mt-12 bg-base-100 border-t border-primary/50 flex flex-wrap justify-around items-center py-4 gap-3">
                     <h1 class="text-lg font-bold tracking-widest text-primary uppercase">See our sponsors <i
                             class="fas fa-arrow-right"></i></h1>
                     <a href="{{ route('sponsors') }}" wire:navigate

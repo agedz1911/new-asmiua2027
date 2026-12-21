@@ -3,7 +3,7 @@
     x-init="updateScroll()" @scroll.window="updateScroll()" @resize.window="updateScroll()"
     :class="scrolled ? 'bg-base-100 shadow-xl' : 'bg-transparent lg:shadow-none shadow-xl'">
 
-    <x-section.topbar />
+    <x-section.topbar :detail="$detail" />
 
     <div class="navbar w-full max-w-7xl mx-auto justify-between py-3">
         <div class="navbar-start w-full max-w-40">

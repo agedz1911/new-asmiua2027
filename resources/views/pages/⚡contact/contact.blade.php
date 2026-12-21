@@ -17,7 +17,7 @@
                             @foreach ($contact->contactDetails as $item)   
                             <div class="stat">
                                 <div class="stat-figure">
-                                    <i class="fa fa-{{ $item->icon }} inline-block text-4xl stroke-current"></i>
+                                    <i class="fa fa-{{ $item->icon }} text-accent inline-block text-4xl stroke-current"></i>
                                 </div>
                                 <div class="stat-title font-semibold">{{ $item->name }}</div>
                                 <div class="stat-desc">{!! str($item->description)->markdown() !!}</div>

@@ -20,6 +20,7 @@ class WelcomeMessage extends Model
         'title3',
         'image3',
         'description',
+        'remark',
         'is_active',
         'no_urut'
     ];

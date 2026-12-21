@@ -4,7 +4,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use App\Models\Contact;
 
-new #[Title('Contact - 19th ASPS')]
+new #[Title('Contact - ASMIUA 2027 x APSSM')]
 class extends Component
 {
     public function render()

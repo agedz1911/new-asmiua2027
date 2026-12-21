@@ -6,7 +6,7 @@ use Illuminate\Support\Collection;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Program at Glance - ASMIUA 2027 x APSSM')]
+new #[Title('Program at Glance')]
 class extends Component
 {
     private const DAYS = [

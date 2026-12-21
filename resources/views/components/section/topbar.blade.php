@@ -3,7 +3,9 @@
     <div class="hidden md:flex flex-wrap items-center gap-3 sm:gap-3 text-xs">
         <span class="flex items-center gap-1.5 text-secondary font-semibold">
             <i class="fa-regular fa-calendar-days text-secondary"></i>
-            <span>September 22<sup>nd</sup> - 25<sup>th</sup>, 2027</span>
+            @if ($detail?->event_date)
+            <span>{{ $detail->event_date }}</span>
+            @endif
         </span>
         <!-- <span class="hidden md:inline text-secondary/30">|</span>
         <span class="hidden md:flex items-center gap-1.5 text-secondary font-semibold">
@@ -18,9 +20,11 @@
             <span>Submit an Abstract</span>
         </button>
         <span class="text-secondary/25 hidden md:block">|</span>
-        <a href="mailto:asmiua-apssm2027@pharma-pro.com" class="hover:text-primary transition-colors items-center gap-1.5">
-            <i class="fa-solid fa-envelope text-secondary"></i>
-            <span>asmiua-apssm2027@pharma-pro.com</span>
+        @if ($detail?->whatsapp_icon)
+        <a href="https://wa.me/{{ $detail->whatsapp_icon }}">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>{{ $detail->whatsapp_icon }}</span>
         </a>
+        @endif
     </div>
 </div>

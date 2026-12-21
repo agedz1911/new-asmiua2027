@@ -4,7 +4,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use App\Models\Venue;
 
-new #[Title('Venue - 19th ASPS')]
+new #[Title('Venue - ASMIUA 2027 x APSSM')]
 class extends Component
 {
     public function render()

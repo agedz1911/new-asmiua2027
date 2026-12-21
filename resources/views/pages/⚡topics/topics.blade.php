@@ -29,11 +29,11 @@
     </section>
     <section class="py-16 sm:py-24 max-w-4xl mx-auto bg-base-100 border-t border-primary">
         <div class="px-2 sm:px-6 lg:px-8 ">
-            <div class="flex flex-wrap gap-4 justify-center sm:justify-between items-center">
+            <div class="flex flex-wrap gap-4 justify-center sm:justify-between items-center text-primary">
                 <h1 class="text-xl font-bold">
                     See Details Programme
                 </h1>
-                <a href="{{ route('at-glance') }}" wire:navigate class="btn btn-sm btn-neutral px-5">
+                <a href="{{ route('at-glance') }}" wire:navigate class="btn btn-sm btn-primary btn-outline px-5">
                     Program at Glance <i class="fas fa-arrow-right ml-2"></i>
                 </a>
             </div>

@@ -176,9 +176,9 @@
                                             </table>
                                         </div>
                                         <div class="mt-4 justify-end flex">
-                                            <button class="btn btn-accent btn-sm">
-                                                View Details
-                                            </button>
+                                             <a href="{{ route('schedule', $session) }}" class="btn btn-primary btn-sm">
+                                                View Details <i class="fas fa-arrow-right ml-2"></i>
+                                            </a>
                                         </div>
                                     </div>
                                     <form method="dialog" class="modal-backdrop">
